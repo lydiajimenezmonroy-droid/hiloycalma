@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hilo&Calma | Bolsos artesanales y complementos personalizados</title>
+  <meta name="description" content="Bolsos, neceseres y complementos hechos a mano con telas coloridas y acabados artesanales. Diseños personalizados con mimo y estilo." />
+  <meta property="og:title" content="Hilo&Calma | Artesanía textil a tu medida" />
+  <meta property="og:description" content="Descubre bolsos y complementos personalizados, cosidos a mano y pensados para acompañarte cada día." />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --font-display: 'Playfair Display', Georgia, serif;
+      --font-body: 'DM Sans', Arial, sans-serif;
+      --bg: #fff8f2;
+      --surface: #fffdf9;
+      --surface2: #fff1e3;
+      --text: #322117;
+      --muted: #6f5848;
+      --border: rgba(80,48,30,.14);
+      --primary: #b5533f;
+      --secondary: #d17f2f;
+      --accent: #2e8b83;
+      --inverse: #fffdf9;
+      --shadow: 0 18px 40px rgba(124,79,53,.12);
+    }
+    
+    :root[data-theme='dark'] {
+      --bg: #1a1412;
+      --surface: #241d1a;
+      --surface2: #382d28;
+      --text: #f5ece6;
+      --muted: #b8a396;
+      --border: rgba(255,255,255,.1);
+      --inverse: #1a1412;
+      --shadow: 0 18px 40px rgba(0,0,0,.4);
+    }
+
+    * { box-sizing: border-box; } 
+    html { scroll-behavior: smooth; } 
+    body { 
+      margin: 0; 
+      font-family: var(--font-body); 
+      color: var(--text); 
+      background: linear-gradient(180deg, var(--bg), var(--surface)); 
+      line-height: 1.65; 
+      transition: background 0.3s ease, color 0.3s ease;
+    } 
+    a { color: inherit; text-decoration: none; } 
+    img { display: block; max-width: 100%; height: auto; } 
+    
+    .container { 
+      width: min(1120px, calc(100% - 2rem)); 
+      margin: 0 auto; 
+    } 
+    
+    .site-header { 
+      position: sticky; 
+      top: 0; 
+      z-index: 100; 
+      backdrop-filter: blur(14px); 
+      background: color-mix(in srgb, var(--bg) 82%, transparent); 
+      border-bottom: 1px solid var(--border); 
+    } 
+    .header-inner { 
+      display: flex; 
+      justify-content: space-between; 
+      align-items: center; 
+      min-height: 76px; 
+      gap: 1rem; 
+      position: relative; 
+    } 
+    
+    .brand { display: inline-flex; align-items: center; gap: .75rem; font-weight: 700; font-size: 1.1rem; } 
+    .brand-logo { width: 54px; height: 54px; border-radius: 16px; object-fit: cover; flex-shrink: 0; box-shadow: 0 6px 16px rgba(0,0,0,.12); background: #fff; padding: 2px; } 
+    .brand-name { font-family: var(--font-display); } 
+    
+    .nav-container { display: flex; align-items: center; gap: 0.75rem; }
+    .nav-menu { display: flex; gap: .75rem; align-items: center; }
+    .nav-menu a { padding: .6rem .95rem; border-radius: 999px; background: rgba(255,255,255,.34); border: 1px solid var(--border); font-weight: 700; display: inline-flex; align-items: center; gap: .45rem; }
+    .nav-menu a span { font-size: .72rem; opacity: .7; }
+    .nav-menu a:hover { background: var(--surface2); } 
+    
+    .theme-toggle {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      font-size: 1.1rem;
+    }
+
+    .hero { padding: clamp(3rem, 6vw, 5rem) 0 4rem; } 
+    .hero-grid { display: grid; gap: 2rem; align-items: center; } 
+    .hero-copy { background: linear-gradient(180deg, color-mix(in srgb, var(--surface) 80%, transparent), color-mix(in srgb, var(--surface2) 92%, transparent)); border: 1px solid var(--border); border-radius: 2rem; padding: clamp(1.5rem, 5vw, 3rem); box-shadow: var(--shadow); } 
+    
+    .eyebrow { display: inline-flex; align-items: center; gap:.5rem; padding: .45rem .8rem; border-radius: 999px; background: #d8f1ed; color: var(--accent); font-size: .78rem; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; margin-bottom: 1rem; } 
+    h1, h2, h3 { margin: 0; font-family: var(--font-display); line-height: 1.1; } 
+    h1 { font-size: clamp(2.4rem, 4vw, 4.5rem); max-width: 11ch; margin-bottom: 1rem; } 
+    .hero-copy p { max-width: 56ch; color: var(--muted); margin: 0 0 1.5rem; } 
+    
+    .cta-row { display: flex; flex-wrap: wrap; gap: .75rem; margin-bottom: 1.25rem; } 
+    .btn { min-height: 48px; display: inline-flex; align-items: center; justify-content: center; gap: .5rem; padding: .85rem 1.25rem; border-radius: 999px; font-size: .95rem; font-weight: 700; border: 1px solid transparent; } 
+    .btn-primary { background: linear-gradient(135deg, var(--primary), var(--secondary)); color: var(--inverse); } 
+    .btn-secondary { border-color: var(--border); background: var(--surface); color: var(--text); } 
+    
+    .hero-points { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; padding: 0; list-style: none; margin: 0; } 
+    .hero-points li { padding: .8rem 1rem; border-radius: 1rem; background: var(--surface); border: 1px solid var(--border); font-size: .95rem; font-weight: 500; } 
+    
+    .hero-visual { position: relative; min-height: 420px; border-radius: 2rem; overflow: hidden; box-shadow: var(--shadow); background: linear-gradient(rgba(50,24,16,.42), rgba(50,24,16,.42)), url('assets/logo-hc-square.png') center/cover; } 
+    .hero-card { position: absolute; max-width: 280px; padding: 1.2rem; border-radius: 1.2rem; backdrop-filter: blur(8px); background: rgba(255,255,255,.14); color: #fff; border: 1px solid rgba(255,255,255,.24); } 
+    .hero-card.top { top: 1rem; right: 1rem; } 
+    .hero-card.bottom { bottom: 1rem; left: 1rem; } 
+    .hero-card strong { display: block; font-size: 1.2rem; margin-bottom: .4rem; font-family: var(--font-display); } 
+    
+    section { padding: clamp(3rem, 8vw, 5rem) 0; } 
+    .section-head { max-width: 720px; margin-bottom: 2rem; } 
+    .section-head h2 { font-size: clamp(1.8rem, 2.8vw, 2.6rem); margin-bottom: .75rem; } 
+    .section-head p { margin: 0; color: var(--muted); } 
+    
+    /* CORRECCIÓN CRÍTICA DE VISIBILIDAD PARA EL CATÁLOGO */
+    .products-grid { 
+      display: grid; 
+      gap: 1.5rem; 
+      grid-template-columns: repeat(1, minmax(0, 1fr));
+    } 
+    .product-card { padding: 0; border-radius: 1.4rem; border: 1px solid var(--border); box-shadow: var(--shadow); overflow: hidden; background: var(--surface); display: flex; flex-direction: column; } 
+    .product-card img { width: 100%; aspect-ratio: 4/3; object-fit: cover; background: #2d221d; display: block; } 
+    .product-content { padding: 1.25rem; flex-grow: 1; display: flex; flex-direction: column; } 
+    .product-tag { align-self: flex-start; margin-bottom: .75rem; padding: .35rem .7rem; border-radius: 999px; font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; background: #d8f1ed; color: var(--accent); } 
+    .product-card h3 { font-size: 1.35rem; margin-bottom: .6rem; } 
+    .product-card p { margin: 0; color: var(--muted); font-size: 0.95rem; } 
+    
+    .site-footer { padding: 2rem 0 2.5rem; border-top: 1px solid var(--border); color: var(--muted); } 
+    .footer-inner { display: flex; flex-direction: column; gap: 1rem; } 
+    
+    @media (min-width:520px) {
+      .products-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (min-width:840px) {
+      .products-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    @media (min-width:1024px) {
+      .products-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+    
+    @media (min-width:760px) {
+      .hero-grid { grid-template-columns: 1.05fr .95fr; }
+      .footer-inner { flex-direction: row; justify-content: space-between; align-items: center; }
+    } 
+    
+    @media (max-width:520px) {
+      .hero-points { grid-template-columns: 1fr; }
+      .nav-menu { gap: .5rem; }
+      .nav-menu a { padding: .5rem .75rem; font-size: .95rem; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#inicio" class="brand" aria-label="Ir al inicio de Hilo&Calma">
+        <img src="assets/logo-hc-square.png" alt="Logo Hilo&Calma" class="brand-logo">
+        <span class="brand-name">Hilo&Calma</span>
+      </a>
+      <div class="nav-container">
+        <nav class="nav-menu" aria-label="Principal">
+          <a href="#inicio"><span>01</span> Inicio</a>
+          <a href="#catalogo"><span>02</span> Catálogo</a>
+          <a href="#contacto"><span>03</span> Contacto</a>
+        </nav>
+        <button id="themeToggle" class="theme-toggle" aria-label="Cambiar modo">☾</button>
+      </div>
+    </div>
+  </header>
+  
+  <main>
+    <section class="hero" id="inicio">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow">Artesanía textil con personalidad</span>
+          <h1>Bolsos y complementos hechos a mano, con más color y más alma.</h1>
+          <p>En Hilo&Calma cada pieza nace entre telas bonitas, detalles cuidados y combinaciones llenas de vida. Puedes elegir estampados, tonos y acabados para crear un bolso, neceser o estuche que encaje contigo de verdad.</p>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="#catalogo">Ver catálogo</a>
+            <a class="btn btn-secondary" href="#contacto">Pedir personalizado</a>
+          </div>
+          <ul class="hero-points" role="list">
+            <li>Diseños hechos a mano</li>
+            <li>Combinaciones coloridas</li>
+            <li>Regalos únicos</li>
+            <li>Atención cercana</li>
+          </ul>
+        </div>
+        <div class="hero-visual" aria-label="Bolsos artesanales de tela expuestos con una estética cálida">
+          <div class="hero-card top"><strong>Personalización real</strong>Tú eliges la mezcla de tejidos, colores y detalles que mejor va con tu estilo.</div>
+          <div class="hero-card bottom"><strong>Piezas con mimo</strong>Diseños pensados para acompañarte en el día a día con funcionalidad y encanto.</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="catalogo" aria-labelledby="catalogo-titulo">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="catalogo-titulo">Catálogo completo</h2>
+          <p>Explora nuestras creaciones artesanales hechas con dedicación, combinando texturas y estampados únicos.</p>
+        </div>
+        <div class="products-grid">
+          <article class="product-card"><img src="assets/IMG_8593.jpeg" alt="Bolso acolchado marrón personalizado con iniciales LJ" loading="lazy"><div class="product-content"><span class="product-tag">Bolso tote</span><h3>Bolso acolchado con iniciales</h3><p>Diseño amplio en tono chocolate con asas claras y detalle personalizado para un acabado elegante y artesanal.</p></div></article>
+          <article class="product-card"><img src="assets/IMG_8594.jpeg" alt="Bolso marrón acolchado junto a neceser beige de cuadros" loading="lazy"><div class="product-content"><span class="product-tag">Conjunto</span><h3>Bolso y neceser combinados</h3><p>Una propuesta coordinada en tonos neutros, ideal para regalo o para llevar todo a juego.</p></div></article>
+          <article class="product-card"><img src="assets/IMG_8595.jpeg" alt="Bolso marrón acolchado junto a cojín o funda de cuadros vichy marrón" loading="lazy"><div class="product-content"><span class="product-tag">Textiles</span><h3>Pack cálido en marrones</h3><p>Combinación acogedora con aire rústico y tejidos que transmiten mucha calidez.</p></div></article>
+          <article class="product-card"><img src="assets/IMG_8599.jpeg" alt="Tres neceseres pequeños con estampados floral, vichy azul y arcoíris" loading="lazy"><div class="product-content"><span class="product-tag">Neceser</span><h3>Mini neceseres estampados</h3><p>Piezas prácticas y alegres para maquillaje, accesorios o pequeños objetos del día a día.</p></div></article>
+          <article class="product-card"><img src="assets/IMG_8600.jpeg" alt="Conjunto de neceseres rojos acolchados en distintos tamaños" loading="lazy"><div class="product-content"><span class="product-tag">Colección roja</span><h3>Neceser acolchado en rojo intenso</h3><p>Una línea muy llamativa, suave y con mucha personalidad visual.</p></div></article>
+          <article class="product-card"><img src="assets/IMG_8601.jpeg" alt="Conjunto azul y blanco con estampado floral para funda y accesorios" loading="lazy"><div class="product-content"><span class="product-tag">Conjunto azul</span><h3>Pack floral azul coordinado</h3><p>Una combinación delicada y fresca con varias piezas pensadas para organizar mejor tus cosas.</p></div></article>
+          <article class="product-card"><img src="assets/IMG_8602.jpeg" alt="Neceseres rojos acolchados en varios tamaños sobre fondo claro" loading="lazy"><div class="product-content"><span class="product-tag">Organización</span><h3>Set de neceseres a juego</h3><p>Varios formatos para adaptarse a cosmética, viaje o accesorios pequeños.</p></div></article>
+          <article class="product-card"><img src="assets/IMG_8604.jpeg" alt="Portadocumentos y estuches azul cielo con cuadros y rayas suaves" loading="lazy"><div class="product-content"><span class="product-tag">Fundas</span><h3>Organizadores azul cielo</h3><p>Diseños suaves y limpios para documentos, cuadernos o accesorios delicados.</p></div></article>
+          <article class="product-card"><img src="assets/IMG_8605.jpeg" alt="Tres neceseres estampados en tonos neutros, rojo y flores rosas" loading="lazy"><div class="product-content"><span class="product-tag">Estampados</span><h3>Neceseres con tejidos variados</h3><p>Opciones para distintos estilos, desde floral suave hasta rojo más vibrante.</p></div></article>
+          <article class="product-card"><img src="assets/IMG_8606.jpeg" alt="Funda roja con estampado toile rojo y blanco" loading="lazy"><div class="product-content"><span class="product-tag">Funda</span><h3>Funda roja con contraste</h3><p>Un diseño con mucha fuerza visual que mezcla acolchado liso con estampado clásico.</p></div></article>
+          <article class="product-card"><img src="assets/IMG_8607.jpeg" alt="Funda acolchada azul con panel central de cuadros vichy" loading="lazy"><div class="product-content"><span class="product-tag">Laptop & tablet</span><h3>Funda patchwork en azul</h3><p>Perfecta para dar un toque dulce y artesanal a dispositivos o documentos.</p></div></article>
+          <article class="product-card"><img src="assets/IMG_8608.jpeg" alt="Dos fundas rojas con estampado clásico en primer plano" loading="lazy"><div class="product-content"><span class="product-tag">Dúo</span><h3>Fundas rojas a juego</h3><p>Dos tamaños combinados para quienes buscan un conjunto práctico y vistoso.</p></div></article>
+          <article class="product-card"><img src="assets/IMG_8610.jpeg" alt="Conjunto azul floral con varias fundas y bolsita frontal" loading="lazy"><div class="product-content"><span class="product-tag">Colección floral</span><h3>Set completo azul marino</h3><p>Una familia de piezas coordinadas con un estampado romántico y muy cuidado.</p></div></article>
+          <article class="product-card"><img src="assets/IMG_8611.jpeg" alt="Conjunto azul claro con flores pequeñas y bolsillo frontal" loading="lazy"><div class="product-content"><span class="product-tag">Colección azul</span><h3>Organización en tonos pastel</h3><p>Una propuesta ligera y delicada con aire fresco y femenino.</p></div></article>
+          <article class="product-card"><img src="assets/IMG_8612.jpeg" alt="Funda azul efecto cielo con cartera a juego" loading="lazy"><div class="product-content"><span class="product-tag">Edición cielo</span><h3>Funda y cartera degradadas</h3><p>Textura acolchada con efecto visual muy original, suave y distinta al resto de la colección.</p></div></article>
+          <article class="product-card"><img src="assets/IMG_8613.jpeg" alt="Bolso tote rosa de cuadros vichy" loading="lazy"><div class="product-content"><span class="product-tag">Bolso tote</span><h3>Bolso vichy rosa</h3><p>Un diseño dulce y luminoso que encaja genial en una colección más romántica.</p></div></article>
+          <article class="product-card"><img src="assets/IMG_8614.jpeg" alt="Conjunto floral beige con funda y neceser a juego" loading="lazy"><div class="product-content"><span class="product-tag">Set suave</span><h3>Conjunto beige floral</h3><p>Tejidos suaves y delicados para una línea más tranquila y elegante.</p></div></article>
+          <article class="product-card"><img src="assets/IMG_8615.jpeg" alt="Colección rosa con bolso grande y accesorios coordinados" loading="lazy"><div class="product-content"><span class="product-tag">Colección rosa</span><h3>Pack rosa coordinado</h3><p>Una de las composiciones más completas, ideal para destacar en la portada o en catálogo.</p></div></article>
+          <article class="product-card"><img src="assets/IMG_8619.jpeg" alt="Conjunto azul efecto nubes con funda y cartera" loading="lazy"><div class="product-content"><span class="product-tag">Azul nube</span><h3>Set acolchado azul cielo</h3><p>Una estética muy suave y original para quienes buscan algo diferente.</p></div></article>
+          <article class="product-card"><img src="assets/IMG_8620.jpeg" alt="Bolso tote rosa de cuadros vichy en primer plano" loading="lazy"><div class="product-content"><span class="product-tag">Bolso</span><h3>Bolso rosa de cuadros</h3><p>Modelo amplio y cómodo, con asas claras que equilibran muy bien el estampado.</p></div></article>
+          <article class="product-card"><img src="assets/IMG_8621.jpeg" alt="Bolso rojo de terciopelo o tejido suave por fuera" loading="lazy"><div class="product-content"><span class="product-tag">Bolso rojo</span><h3>Bolso acolchado intenso</h3><p>Un diseño con mucha presencia para quien quiere un complemento que destaque.</p></div></article>
+          <article class="product-card"><img src="assets/IMG_8623.jpeg" alt="Interior de bolso rojo con forro estampado rojo y blanco" loading="lazy"><div class="product-content"><span class="product-tag">Detalle interior</span><h3>Acabado interior del bolso rojo</h3><p>Una foto muy buena para enseñar compartimentos, forro y nivel de detalle del trabajo artesanal.</p></div></article>
+          <article class="product-card"><img src="assets/IMG_8624.jpeg" alt="Dos neceseres rosas con lazos y volante decorativo" loading="lazy"><div class="product-content"><span class="product-tag">Neceser</span><h3>Neceseres rosas con lazos</h3><p>Diseños coquetos y delicados con un aire muy dulce, ideales para regalo.</p></div></article>
+          <article class="product-card"><img src="assets/IMG_8625.jpeg" alt="Colección rosa floral con fundas y neceseres coordinados" loading="lazy"><div class="product-content"><span class="product-tag">Colección floral</span><h3>Set rosa con estampado botánico</h3><p>Una composición muy completa y vistosa para cerrar la galería con un estilo romántico.</p></div></article>
+          <article class="product-card"><img src="assets/IMG_8627.jpeg" alt="Foto adicional para pruebas de catálogo" loading="lazy"><div class="product-content"><span class="product-tag">Extra</span><h3>Foto adicional</h3><p>Imagen extra para pruebas, detalles o ampliación del catálogo.</p></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="contacto" aria-labelledby="contacto-titulo">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="contacto-titulo">Contacto</h2>
+          <p>El botón ya dirige a WhatsApp para que te escriban directamente y puedas cerrar encargos de forma rápida.</p>
+        </div>
+        <a class="btn btn-primary" href="https://wa.me/34609589286?text=Hola%2C%20me%20interesa%20un%20pedido%20personalizado%20de%20Hilo%26Calma" target="_blank" rel="noopener noreferrer">Escribir por WhatsApp</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>©️ 2026 Hilo&Calma. Bolsos y complementos artesanales.</p>
+      <p>Versión lista para subir a internet.</p>
+    </div>
+  </footer>
+
+  <script>
+    (function(){
+      const root=document.documentElement;
+      const btn=document.getElementById('themeToggle');
+      if (!btn) return; // Evita que se rompa la página si no encuentra el botón de modo noche
+      
+      const saved=localStorage.getItem('hc-theme');
+      if(saved) root.setAttribute('data-theme', saved);
+      function sync(){
+        const dark=root.getAttribute('data-theme')==='dark';
+        btn.textContent=dark?'☀':'☾';
+        btn.setAttribute('aria-label', dark?'Cambiar a modo día':'Cambiar a modo noche');
+      }
+      sync();
+      btn.addEventListener('click',()=>{
+        const next=root.getAttribute('data-theme')==='dark'?'light':'dark';
+        if(next==='light') root.removeAttribute('data-theme'); else root.setAttribute('data-theme','dark');
+        localStorage.setItem('hc-theme', next);
+        sync();
+      });
+    })();
+  </script>
+</body>
+</html>
